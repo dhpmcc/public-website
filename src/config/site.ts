@@ -350,6 +350,11 @@ export const competitionLeadership: TeamMember[] = [
     role: "Tournament Director & Founder",
     email: "kabsek30@bergen.org",
   },
+  {
+    name: "Matthew Di Geronimo",
+    role: "Director of Problem Writing",
+    email: "matdig30@bergen.org",
+  },
 ];
 
 export const teacherAdvisors: TeamMember[] = [

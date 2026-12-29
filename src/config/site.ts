@@ -273,10 +273,10 @@ export const art_of_problem_solving: Sponsor = {
   logo: "/images/sponsors/art_of_problem_solving.png",
 };
 
-export const bca: Sponsor = {
+export const bergen_county_academies: Sponsor = {
   name: "Bergen County Academies",
   url: "https://www.bergen.org/",
-  logo: "/images/sponsors/bca.png",
+  logo: "/images/sponsors/bergen_county_academies.png",
 };
 
 export const eleven_labs: Sponsor = {
@@ -334,7 +334,7 @@ export const brilliant: Sponsor = {
 };
 
 export const sponsors: SponsorsConfig = {
-  main: [bca],
+  main: [bergen_county_academies],
   inKind: [jane_street, columbia_university, eleven_labs, art_of_problem_solving, brilliant, mongodb, non_trivial, rise_research, interview_cake, pcbway, jvl_creative],
 };
 

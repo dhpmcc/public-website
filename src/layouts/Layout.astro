@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || siteConfig.siteUrl);
-const socialImageURL = new URL('/images/bca_logo.png', Astro.site || siteConfig.siteUrl).toString();
+const socialImageURL = new URL('/images/favicon.png', Astro.site || siteConfig.siteUrl).toString();
 ---
 
 <!doctype html>
@@ -22,7 +22,7 @@ const socialImageURL = new URL('/images/bca_logo.png', Astro.site || siteConfig.
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/images/bca_logo.png" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     

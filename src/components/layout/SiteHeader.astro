@@ -1,0 +1,219 @@
+---
+import { NAV_ITEMS, SITE_INFO } from '../../data/site';
+import { isActiveRoute } from '../../utils/format';
+
+const currPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+    <div class="content-container header-inner">
+        <a href="/" class="brand-link">
+            <img
+                src="/images/favicon.png"
+                alt="DHPMCC"
+                class="brand-seal"
+                width="34"
+                height="34"
+                decoding="async"
+            />
+            <span class="brand-name">{SITE_INFO.shortName}</span>
+            <span class="brand-year">{SITE_INFO.year}</span>
+        </a>
+
+        <button
+            class="mobile-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="site-nav"
+        >
+            Menu
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
+            <ul class="nav-list">
+                {NAV_ITEMS.map((item) => {
+                    const isCurr = isActiveRoute(currPath, item.href);
+                    return (
+                        <li>
+                            <a
+                                href={item.href}
+                                class={isCurr ? 'nav-link is-active' : 'nav-link'}
+                                aria-current={isCurr ? 'page' : undefined}
+                            >
+                                {item.label}
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<script>
+    const toggleBtn = document.querySelector('.mobile-toggle');
+    const siteNav = document.querySelector('#site-nav');
+
+    if (toggleBtn && siteNav) {
+        const closeMenu = () => {
+            siteNav.classList.remove('is-open');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        toggleBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+            toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+            siteNav.classList.toggle('is-open');
+        });
+
+        const navLinks = siteNav.querySelectorAll('a');
+        for (let i = 0; i < navLinks.length; i++) {
+            navLinks[i].addEventListener('click', closeMenu);
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+                closeMenu();
+                (toggleBtn as HTMLElement).focus();
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            const target = event.target as Node;
+            if (
+                siteNav.classList.contains('is-open') &&
+                !siteNav.contains(target) &&
+                !toggleBtn.contains(target)
+            ) {
+                closeMenu();
+            }
+        });
+    }
+</script>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: #0d1117;
+    }
+
+    .brand-seal {
+        width: 34px;
+        height: 34px;
+        display: block;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--color-maroon);
+    }
+
+    .brand-year {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
+    }
+
+    .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+    }
+
+    .nav-link {
+        font-size: 0.94rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: #24292f;
+        padding: 0.3rem 0;
+        border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+        color: var(--color-maroon);
+        text-decoration: none;
+    }
+
+    .nav-link.is-active {
+        color: var(--color-maroon);
+        font-weight: 700;
+        border-bottom-color: var(--color-maroon);
+    }
+
+    .mobile-toggle {
+        display: none;
+        background: #ffffff;
+        border: 1px solid #222222;
+        padding: 0.4rem 0.8rem;
+        font-family: var(--font-main);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #111111;
+        cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+        .header-inner {
+            flex-wrap: wrap;
+            padding-top: 0.65rem;
+            padding-bottom: 0.65rem;
+        }
+
+        .mobile-toggle {
+            display: inline-block;
+        }
+
+        .site-nav {
+            display: none;
+            width: 100%;
+            border-top: 1px solid var(--color-border);
+            padding-top: 0.65rem;
+            padding-bottom: 0.35rem;
+        }
+
+        .site-nav.is-open {
+            display: block;
+        }
+
+        .nav-list {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.45rem;
+            width: 100%;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.35rem 0;
+            border-bottom: 0;
+        }
+    }
+</style>

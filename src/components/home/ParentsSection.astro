@@ -1,0 +1,74 @@
+---
+import SectionHeader from '../layout/SectionHeader.astro';
+import { PARENT_INFO } from '../../data/contest';
+---
+
+<section id="parents" class="parents-section">
+    <div class="content-container">
+        <SectionHeader
+            title="Info for Parents & Families"
+            subtitle="Everything you need to know about drop-off, food, supervision, and what your student should pack."
+        />
+
+        <div class="parents-grid">
+            {PARENT_INFO.map((item) => (
+                <div class="parent-item">
+                    <h3 class="parent-title">{item.title}</h3>
+                    <p class="parent-body">{item.body}</p>
+                </div>
+            ))}
+        </div>
+
+        <p class="parents-more">
+            Still have a question? Check out our <a href="/faq">FAQ page</a> or email Kabir Sekhon at <a href="mailto:kabsek30@bergen.org">kabsek30@bergen.org</a>!
+        </p>
+    </div>
+</section>
+
+<style>
+    .parents-section {
+        padding: 4.25rem 0;
+        background-color: #ffffff;
+    }
+
+    .parents-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.25rem 3rem;
+    }
+
+    .parent-item {
+        padding-top: 0.9rem;
+        border-top: 2px solid var(--color-border);
+    }
+
+    .parent-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #0d1117;
+        margin-bottom: 0.45rem;
+    }
+
+    .parent-body {
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: var(--color-text);
+    }
+
+    .parents-more {
+        margin-top: 2rem;
+        font-size: 0.98rem;
+        color: var(--color-text-muted);
+    }
+
+    @media (max-width: 720px) {
+        .parents-section {
+            padding: 3rem 0;
+        }
+
+        .parents-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
+</style>

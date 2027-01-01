@@ -1,0 +1,48 @@
+---
+interface Props {
+    title: string;
+    subtitle?: string;
+    italicSubtitle?: boolean;
+}
+
+const { title, subtitle, italicSubtitle = false } = Astro.props;
+---
+
+<header class="page-header">
+    <h1 class="page-title">{title}</h1>
+    {subtitle && (
+        <p class={italicSubtitle ? 'page-subtitle is-italic' : 'page-subtitle'}>
+            {subtitle}
+        </p>
+    )}
+    <slot />
+    <hr class="doc-rule page-rule" />
+</header>
+
+<style>
+    .page-header {
+        margin-bottom: 1.75rem;
+    }
+
+    .page-title {
+        font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+        font-weight: 700;
+        color: var(--color-maroon);
+        line-height: 1.15;
+    }
+
+    .page-subtitle {
+        margin-top: 0.65rem;
+        font-size: 1.02rem;
+        line-height: 1.55;
+        color: var(--color-text-muted);
+    }
+
+    .page-subtitle.is-italic {
+        font-style: italic;
+    }
+
+    .page-rule {
+        margin-top: 1.25rem;
+    }
+</style>

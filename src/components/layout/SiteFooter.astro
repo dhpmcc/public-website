@@ -1,0 +1,187 @@
+---
+import { CONNECT_LINKS, POLICY_LINKS, SITE_INFO } from '../../data/site';
+import { getCopyrightYears, isExternalUrl } from '../../utils/format';
+
+const currYear = new Date().getFullYear();
+const copyrightYears = getCopyrightYears(SITE_INFO.startYear, currYear);
+---
+
+<footer class="site-footer">
+    <div class="content-container footer-main">
+        <div class="footer-columns">
+            <div class="footer-col footer-col-brand">
+                <a
+                    href={SITE_INFO.bcaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="footer-seal-link"
+                    aria-label="Bergen County Academies"
+                >
+                    <img
+                        src="/images/favicon.png"
+                        alt="DHPMCC Seal"
+                        class="footer-seal"
+                        width="50"
+                        height="50"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </a>
+                <p class="footer-brand-text">
+                    <strong>{SITE_INFO.shortName} {SITE_INFO.year}</strong>
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Event &amp; Policies</h3>
+                <ul class="footer-list">
+                    {POLICY_LINKS.map((item) => (
+                        <li><a href={item.href}>{item.label}</a></li>
+                    ))}
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Connect With Us</h3>
+                <ul class="footer-list">
+                    {CONNECT_LINKS.map((item) => {
+                        const isExt = isExternalUrl(item.href);
+                        return (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    target={isExt ? '_blank' : undefined}
+                                    rel={isExt ? 'noopener noreferrer' : undefined}
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-heading">Contact</h3>
+                <ul class="footer-list">
+                    <li>
+                        <a href={`mailto:${SITE_INFO.contactEmail}`}>{SITE_INFO.founderName}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="content-container footer-bottom-inner">
+            <p>&copy; {copyrightYears} DHPMCC &bull; Bergen County Academies. All rights reserved.</p>
+            <div class="footer-credits">
+                <span>Website By Kabir Sekhon</span>
+                <span>Art By Noah Ahn</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        width: 100%;
+        background-color: var(--color-navy-dark);
+        color: #dce2ea;
+        font-size: 0.9rem;
+    }
+
+    .footer-main {
+        padding-top: 2.75rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .footer-columns {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 2.25rem;
+        align-items: start;
+    }
+
+    .footer-seal-link {
+        display: inline-block;
+        margin-bottom: 0.7rem;
+        text-decoration: none;
+    }
+
+    .footer-seal {
+        width: 50px;
+        height: 50px;
+        display: block;
+    }
+
+    .footer-brand-text {
+        color: #b7c2d0;
+        line-height: 1.55;
+        font-size: 0.88rem;
+    }
+
+    .footer-brand-text strong {
+        color: #ffffff;
+    }
+
+    .footer-heading {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #f0c966;
+        margin-bottom: 0.75rem;
+    }
+
+    .footer-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-list li {
+        margin-bottom: 0.45rem;
+    }
+
+    .footer-list a {
+        color: #eef2f6;
+        text-decoration: underline;
+    }
+
+    .footer-list a:hover,
+    .footer-list a:focus-visible {
+        color: #ffffff;
+    }
+
+    .footer-bottom {
+        background-color: #0b1320;
+        padding: 0.95rem 0;
+        font-size: 0.82rem;
+        color: #9ba9bc;
+    }
+
+    .footer-bottom-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.4rem 1.5rem;
+    }
+
+    .footer-credits {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.15rem;
+    }
+
+    @media (max-width: 780px) {
+        .footer-columns {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .footer-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

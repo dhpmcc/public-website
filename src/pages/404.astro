@@ -1,46 +1,28 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
 ---
 
-<Layout title="404 - Not Found | DHPMCC">
-  <section class="content-container not-found-section">
-    <h1 class="not-found-title">404 - Not Found</h1>
-    <p class="not-found-text">The requested page could not be found.</p>
-    <p class="not-found-actions">
-      <a href="/">&larr; Return to Home</a>
-    </p>
-  </section>
-</Layout>
+<BaseLayout title="404 - Not Found | DHPMCC">
+    <section class="doc-container error-page">
+        <PageHeader title="404 - Not Found" />
+        <p class="error-text">Hmm, we couldn't find that page. Head back home and you should be good!</p>
+        <p>
+            <a href="/" class="btn-secondary">&larr; Back to Home</a>
+        </p>
+    </section>
+</BaseLayout>
 
 <style>
-  .not-found-section {
-    padding-top: 4rem;
-    padding-bottom: 6rem;
-    min-height: 50vh;
-  }
+    .error-page {
+        padding-top: 3.5rem;
+        padding-bottom: 5rem;
+        min-height: 55vh;
+    }
 
-  .not-found-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #111111;
-    margin: 0 0 0.75rem 0;
-  }
-
-  .not-found-text {
-    font-size: 1.05rem;
-    color: #444444;
-    margin: 0 0 1.5rem 0;
-    line-height: 1.6;
-  }
-
-  .not-found-actions a {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-link);
-    text-decoration: underline;
-  }
-
-  .not-found-actions a:hover {
-    color: var(--color-link-hover);
-  }
+    .error-text {
+        font-size: 1.05rem;
+        color: var(--color-text);
+        margin-bottom: 1.5rem;
+    }
 </style>

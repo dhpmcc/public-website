@@ -1,0 +1,65 @@
+---
+import SectionHeader from '../layout/SectionHeader.astro';
+import { SITE_INFO } from '../../data/site';
+---
+
+<section id="about" class="about-section">
+    <div class="content-container about-grid">
+        <div class="about-col">
+            <SectionHeader title="About DHPMCC" />
+            <div class="about-text">
+                <p>
+                    The <strong>Daniel H. Plotnick Memorial Computing Competition (DHPMCC)</strong> is our first annual in-person programming contest at <strong>Bergen County Academies</strong> in Hackensack, NJ. We expect around {SITE_INFO.expectedStudents} from middle schools and high schools to come solve original problems, hear from great speakers, and meet other students who are into computer science!
+                </p>
+                <p>
+                    We are holding this in memory of <strong>Daniel H. Plotnick</strong>, who coached the Bergen County Academies Math Team for 15 years and meant so much to our school community.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-col">
+            <SectionHeader title="Why we started it" />
+            <div class="about-text">
+                <p>
+                    We want more students to try competitive programming! Some schools don't have a team or a class for it, so this competition gives those students a place to start, and it gives students who already compete another fun contest to enter :)
+                </p>
+                <p>
+                    And don't worry about getting thrown into the deep end: we have <strong>two divisions</strong> so younger students aren't competing against high schoolers.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .about-section {
+        padding: 4.25rem 0;
+        background-color: #ffffff;
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3.5rem;
+    }
+
+    .about-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        font-size: 1rem;
+        line-height: 1.72;
+        color: var(--color-text);
+    }
+
+    @media (max-width: 780px) {
+        .about-section {
+            padding: 3rem 0;
+        }
+
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+    }
+</style>

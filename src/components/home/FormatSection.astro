@@ -1,0 +1,77 @@
+---
+import SectionHeader from '../layout/SectionHeader.astro';
+import { CONTEST_LANGUAGES } from '../../data/contest';
+---
+
+<section id="format" class="format-section">
+    <div id="languages" class="anchor-offset"></div>
+
+    <div class="content-container">
+        <SectionHeader
+            title="How the contest works"
+            subtitle="Every student works alone. The problems are original and in the style of USACO and ICPC. You submit code, the judging platform checks it, and each problem has a time limit and memory limit."
+        />
+
+        <div class="table-frame lang-table-wrap">
+            <table class="doc-table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="col-lang">Language</th>
+                        <th scope="col" class="col-std">Version / Standard</th>
+                        <th scope="col">Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {CONTEST_LANGUAGES.map((lang) => (
+                        <tr>
+                            <td class="cell-lang">{lang.name}</td>
+                            <td class="cell-std"><code>{lang.standard}</code></td>
+                            <td>{lang.notes}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="format-note">
+            Note: The use of AI (ChatGPT, Copilot, etc.) is <strong>STRICTLY PROHIBITED</strong> during the contest. Make sure to read the <a href="/rules">Contest Rules</a> before March 13th!
+        </p>
+    </div>
+</section>
+
+<style>
+    .format-section {
+        position: relative;
+        padding: 4rem 0;
+        background-color: var(--color-bg-alt);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .anchor-offset {
+        position: absolute;
+        top: -72px;
+        left: 0;
+    }
+
+    .col-lang {
+        width: 18%;
+    }
+
+    .col-std {
+        width: 24%;
+        white-space: nowrap;
+    }
+
+    .cell-lang {
+        font-weight: 700;
+        color: #0d1117;
+    }
+
+    .format-note {
+        margin-top: 1.25rem;
+        font-size: 0.96rem;
+        line-height: 1.6;
+        color: var(--color-text);
+    }
+</style>

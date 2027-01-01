@@ -1,0 +1,175 @@
+---
+import SectionHeader from '../layout/SectionHeader.astro';
+import { SITE_INFO } from '../../data/site';
+import { SPONSOR_GROUPS } from '../../data/sponsors';
+
+const mainList = SPONSOR_GROUPS.main;
+const inKindList = SPONSOR_GROUPS.inKind;
+const inquiryMailto = `mailto:${SITE_INFO.contactEmail}?subject=DHPMCC%20Sponsorship%20Inquiry`;
+---
+
+<section id="sponsors" class="sponsors-section">
+    <div class="content-container">
+        <SectionHeader title="Our Sponsors" />
+
+        <p class="sponsor-actions">
+            <a href={inquiryMailto}>Interested in Sponsoring?</a> Look at our <a href={SITE_INFO.prospectusUrl} target="_blank" rel="noopener noreferrer">Sponsorship Prospectus</a>
+        </p>
+
+        <div class="sponsors-main">
+            {mainList.length > 0 && (
+                <ul class="main-sponsor-list">
+                    {mainList.map((sponsor) => (
+                        <li>
+                            <a
+                                href={sponsor.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Visit ${sponsor.name}`}
+                            >
+                                {sponsor.logo && (
+                                    <img
+                                        src={sponsor.logo}
+                                        alt={`${sponsor.name} logo`}
+                                        class="main-sponsor-logo"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                )}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+
+        <hr class="sponsors-divider" />
+
+        <div class="sponsors-inkind">
+            {inKindList.length > 0 && (
+                <ul class="inkind-grid">
+                    {inKindList.map((sponsor) => (
+                        <li class="inkind-cell">
+                            <a
+                                href={sponsor.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Visit ${sponsor.name}`}
+                            >
+                                {sponsor.logo && (
+                                    <img
+                                        src={sponsor.logo}
+                                        alt={`${sponsor.name} logo`}
+                                        class="inkind-logo"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                )}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    </div>
+</section>
+
+<style>
+    .sponsors-section {
+        padding: 4.25rem 0;
+        background-color: var(--color-bg-alt);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .sponsors-section :global(.section-head) {
+        margin-bottom: 0.75rem;
+    }
+
+    .sponsor-actions {
+        margin-bottom: 2.25rem;
+        font-size: 0.96rem;
+        color: var(--color-text);
+    }
+
+    .sponsors-main {
+        padding: 0.75rem 0 2rem 0;
+    }
+
+    .main-sponsor-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2.5rem;
+    }
+
+    .main-sponsor-logo {
+        max-height: 105px;
+        max-width: 280px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    .sponsors-divider {
+        border: 0;
+        border-top: 1px solid var(--color-border);
+        margin: 0.5rem 0 2.25rem 0;
+    }
+
+    .inkind-grid {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2.25rem 1.75rem;
+        align-items: center;
+        justify-items: center;
+    }
+
+    .inkind-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .inkind-logo {
+        max-height: 46px;
+        max-width: 145px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    @media (max-width: 860px) {
+        .inkind-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 560px) {
+        .sponsors-section {
+            padding: 3rem 0;
+        }
+
+        .inkind-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem 1.25rem;
+        }
+
+        .main-sponsor-logo {
+            max-height: 80px;
+            max-width: 220px;
+        }
+
+        .inkind-logo {
+            max-height: 36px;
+            max-width: 125px;
+        }
+    }
+</style>

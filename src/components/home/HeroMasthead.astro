@@ -1,0 +1,112 @@
+---
+import { SITE_INFO } from '../../data/site';
+---
+
+<section id="top" class="hero-section">
+    <div class="content-container hero-inner">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                {SITE_INFO.fullName}
+            </h1>
+            <p class="hero-subtitle">
+                So... you want to try competitive programming? Join us on Saturday, March 13, 2027 at Bergen County Academies
+            </p>
+
+            <div class="hero-actions">
+                <a
+                    href={SITE_INFO.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary"
+                >
+                    Register Now!
+                </a>
+                <a href="/#schedule" class="btn-secondary">
+                    See the Schedule
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="/images/favicon.png"
+                alt="Daniel H. Plotnick Memorial Computing Competition Seal"
+                class="hero-seal"
+                width="240"
+                height="240"
+                loading="eager"
+                decoding="async"
+            />
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-inner {
+        display: grid;
+        grid-template-columns: 1fr 240px;
+        gap: 3rem;
+        align-items: center;
+        padding-top: 4rem;
+        padding-bottom: 3.75rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: var(--color-maroon);
+        max-width: 19ch;
+    }
+
+    .hero-subtitle {
+        margin-top: 1.15rem;
+        font-size: 1.12rem;
+        line-height: 1.65;
+        color: var(--color-text);
+        max-width: 54ch;
+    }
+
+    .hero-actions {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+    }
+
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-seal {
+        width: 230px;
+        height: 230px;
+        display: block;
+    }
+
+    @media (max-width: 860px) {
+        .hero-inner {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding-top: 2.75rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .hero-visual {
+            justify-content: flex-start;
+            order: -1;
+        }
+
+        .hero-seal {
+            width: 112px;
+            height: 112px;
+        }
+    }
+</style>

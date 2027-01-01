@@ -1,0 +1,40 @@
+---
+import { SITE_INFO } from '../../data/site';
+---
+
+<section class="cta-section">
+    <div class="content-container cta-inner">
+        <h2 class="cta-title">Ready to compete? See you on March 13th!</h2>
+
+        <a
+            href={SITE_INFO.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-inverted"
+        >
+            Register Now!
+        </a>
+    </div>
+</section>
+
+<style>
+    .cta-section {
+        background-color: var(--color-maroon);
+        color: #ffffff;
+        padding: 3.25rem 0;
+    }
+
+    .cta-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem 2rem;
+    }
+
+    .cta-title {
+        font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+        font-weight: 800;
+        color: #ffffff;
+    }
+</style>

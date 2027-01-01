@@ -1,0 +1,165 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+
+export interface TocItem {
+    id: string;
+    label: string;
+}
+
+interface Props {
+    pageTitle: string;
+    heading: string;
+    subtitle: string;
+    sectionId: string;
+    description?: string;
+    tocItems: TocItem[];
+}
+
+const {
+    pageTitle,
+    heading,
+    subtitle,
+    sectionId,
+    description,
+    tocItems,
+} = Astro.props;
+---
+
+<BaseLayout title={pageTitle} description={description}>
+    <section id={sectionId} class="doc-container doc-page">
+        <PageHeader
+            title={heading}
+            subtitle={subtitle}
+            italicSubtitle={true}
+        />
+
+        <div class="doc-preamble">
+            <slot name="preamble" />
+        </div>
+
+        <nav class="doc-toc" aria-label="Table of Contents">
+            <p class="toc-label">Contents</p>
+            <ul class="toc-list">
+                {tocItems.map((item) => (
+                    <li>
+                        <a href={`#${item.id}`}>{item.label}</a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+
+        <div class="doc-body">
+            <slot />
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    .doc-page {
+        padding-top: 2.75rem;
+        padding-bottom: 4.5rem;
+    }
+
+    .doc-preamble {
+        margin: 1.5rem 0 1.75rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--color-text);
+    }
+
+    .doc-toc {
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+        padding: 1rem 0;
+        margin-bottom: 2.5rem;
+    }
+
+    .toc-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--color-navy);
+        margin-bottom: 0.5rem;
+    }
+
+    .toc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.35rem;
+    }
+
+    .toc-list a {
+        font-size: 0.92rem;
+        color: var(--color-maroon);
+        text-decoration: underline;
+    }
+
+    .doc-body {
+        display: flex;
+        flex-direction: column;
+        gap: 2.25rem;
+    }
+
+    .doc-body :global(.doc-block) {
+        scroll-margin-top: 5rem;
+    }
+
+    .doc-body :global(.doc-block-title) {
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--color-navy);
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid var(--color-border);
+        margin-bottom: 0.75rem;
+    }
+
+    .doc-body :global(.doc-block p) {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: var(--color-text);
+        margin: 0.65rem 0;
+    }
+
+    .doc-body :global(.doc-list) {
+        padding-left: 1.35rem;
+        margin: 0.5rem 0;
+    }
+
+    .doc-body :global(.doc-list > li) {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: var(--color-text);
+        margin-bottom: 0.45rem;
+    }
+
+    .doc-body :global(.doc-sublist) {
+        padding-left: 1.4rem;
+        margin: 0.35rem 0 0.25rem 0;
+    }
+
+    .doc-body :global(.doc-sublist li) {
+        margin-bottom: 0.25rem;
+    }
+
+    .doc-body :global(.doc-notice) {
+        background-color: var(--color-bg-subtle);
+        border: 1px solid var(--color-border);
+        padding: 0.9rem 1.15rem;
+        margin-top: 1rem;
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: var(--color-text);
+    }
+
+    .doc-body :global(.doc-notice p) {
+        margin: 0;
+    }
+</style>
